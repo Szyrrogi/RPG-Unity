@@ -1,0 +1,240 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e996c835c9c0db4b8566f0eb79cc561, type: 3}
+  m_Name: Karczmarka
+  m_EditorClassIdentifier: 
+  startNodeId: start
+  nodes:
+  - id: start
+    speaker: Halina, karczmarka
+    text: "No prosz\u0119, przemokni\u0119ci do suchej nitki! Wchod\u017Acie bli\u017Cej
+      ognia. W tak\u0105 noc Pod Z\u0142amanym K\u0142em zawsze jest t\u0142oczno. Czego
+      wam trzeba?"
+    setsFlag: 
+    choices:
+    - text: "Kufel grzanego piwa. (2 z\u0142)"
+      nextNodeId: beer
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 2
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 1
+      givesItem: piwo
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Sk\u0105d tu tylu ludzi?"
+      nextNodeId: crowd
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: Co to za wioska?
+      nextNodeId: village
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Nic, dzi\u0119kuj\u0119."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: beer
+    speaker: Halina, karczmarka
+    text: "Prosz\u0119, gor\u0105ce, z miodem i go\u017Adzikiem. Od razu lepiej,
+      co? Deszcz przejdzie, piwo zostanie."
+    setsFlag: 
+    choices:
+    - text: "Dzi\u0119ki."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: crowd
+    speaker: Halina, karczmarka
+    text: "Burza zatrzyma\u0142a karawan\u0119 z po\u0142udnia, a drwale nie poszli
+      dzi\u015B do lasu. M\xF3wi\u0105, \u017Ce mi\u0119dzy drzewami co\u015B \u0142azi
+      po nocy. Ja tam nic nie widzia\u0142am, ale stary Wit przy kominku ch\u0119tnie
+      wam opowie."
+    setsFlag: 
+    choices:
+    - text: Porozmawiam z nim.
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: village
+    speaker: Halina, karczmarka
+    text: "D\u0119bowa Wola. Kilka cha\u0142up, m\u0142yn nad rzek\u0105 i ta karczma.
+      Dom so\u0142tysa to ten du\u017Cy, co si\u0119 \u015Bwieci po nocy. A ta ciemna
+      cha\u0142upa przy drodze stoi pusta od zimy. Lepiej tam nie zagl\u0105da\u0107."
+    setsFlag: 
+    choices:
+    - text: Dlaczego?
+      nextNodeId: dark_house
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: Rozumiem.
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: dark_house
+    speaker: Halina, karczmarka
+    text: "Mieszka\u0142 tam bartnik Jaromir. Pewnej nocy poszed\u0142 do lasu i
+      ju\u017C nie wr\xF3ci\u0142. Drzwi zosta\u0142y otwarte na o\u015Bcie\u017C.
+      Wi\u0119cej nie powiem, bo jeszcze co\u015B wywo\u0142am."
+    setsFlag: slyszal_o_jaromirze
+    choices:
+    - text: "Wr\xF3\u0107my do rozmowy."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 

@@ -1,0 +1,205 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e996c835c9c0db4b8566f0eb79cc561, type: 3}
+  m_Name: Kupiec
+  m_EditorClassIdentifier: 
+  startNodeId: start
+  nodes:
+  - id: start
+    speaker: "Tobiasz, kupiec w\u0119drowny"
+    text: "Witajcie, witajcie! Tobiasz, kupiec w\u0119drowny. Roz\u0142o\u017Cy\u0142em
+      kram na targu przy karczmie. Mikstury, or\u0119\u017C, b\u0142yskotki. W tym
+      lesie wszystko si\u0119 przyda, a ceny mam uczciwe... prawie zawsze."
+    setsFlag: 
+    choices:
+    - text: "Poka\u017C mi swoje towary."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: kupiec
+    - text: "Co s\u0142ycha\u0107 na trakcie?"
+      nextNodeId: news
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Skupujesz co\u015B?"
+      nextNodeId: buying
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: Do zobaczenia.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: news
+    speaker: "Tobiasz, kupiec w\u0119drowny"
+    text: "Na zachodzie banda Gorna pobiera myto od ka\u017Cdego, kto przeje\u017Cd\u017Ca.
+      P\u0142ac\u0119, bo taniej ni\u017C pogrzeb. A z p\xF3\u0142nocy, od polany,
+      dochodzi wycie. Tam bym nie chodzi\u0142 bez miecza."
+    setsFlag: 
+    choices:
+    - text: "Poka\u017C mi swoje towary."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: kupiec
+    - text: "Wr\xF3\u0107my do rozmowy."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: buying
+    speaker: "Tobiasz, kupiec w\u0119drowny"
+    text: "Wszystko, co ma warto\u015B\u0107: sk\xF3ry, kamienie, bro\u0144, pancerze.
+      P\u0142ac\u0119 po\u0142ow\u0119 ceny. Kto zna si\u0119 na handlu, wytarguje
+      wi\u0119cej, a i u mnie kupi taniej."
+    setsFlag: 
+    choices:
+    - text: "Poka\u017C mi swoje towary."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: kupiec
+    - text: "Wr\xF3\u0107my do rozmowy."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 

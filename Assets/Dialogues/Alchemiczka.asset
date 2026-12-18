@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e996c835c9c0db4b8566f0eb79cc561, type: 3}
+  m_Name: Alchemiczka
+  m_EditorClassIdentifier: 
+  startNodeId: start
+  nodes:
+  - id: start
+    speaker: "Wies\u0142awa, alchemiczka"
+    text: "Witajcie, kochaneczki. Wies\u0142awa, alchemiczka. Mikstury lecznicze,
+      wywary na man\u0119 i kilka b\u0142yskotek z moc\u0105. Wszystko sprawdzone
+      na sobie... prawie wszystko."
+    setsFlag: 
+    choices:
+    - text: "Poka\u017C, co masz na sprzeda\u017C."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: alchemiczka
+    - text: "Co s\u0142ycha\u0107 na targu?"
+      nextNodeId: rumor
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: Do zobaczenia.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: rumor
+    speaker: "Wies\u0142awa, alchemiczka"
+    text: "Nied\u017Awiedzia lepiej nie lekcewa\u017Cy\u0107. We\u017Acie kilka mikstur
+      leczenia, a jak przyniesiecie jego sk\xF3r\u0119, Tobiasz zap\u0142aci za ni\u0105
+      ca\u0142kiem nie\u017Ale."
+    setsFlag: 
+    choices:
+    - text: "Poka\u017C, co masz na sprzeda\u017C."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: alchemiczka
+    - text: "Wr\xF3\u0107my do rozmowy."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 

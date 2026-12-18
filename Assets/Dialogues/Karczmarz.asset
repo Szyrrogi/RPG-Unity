@@ -1,0 +1,508 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e996c835c9c0db4b8566f0eb79cc561, type: 3}
+  m_Name: Karczmarz
+  m_EditorClassIdentifier: 
+  startNodeId: start
+  nodes:
+  - id: start
+    speaker: Bartosz, karczmarz
+    text: "Witajcie w karczmie Pod Z\u0142otym Kuflem! Ciep\u0142y k\u0105t, zimne
+      piwo i najlepszy gulasz po tej stronie lasu. Czym mog\u0119 s\u0142u\u017Cy\u0107?"
+    setsFlag: 
+    choices:
+    - text: "Poprosz\u0119 kufel piwa. (2 z\u0142)"
+      nextNodeId: beer
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 2
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 1
+      givesItem: piwo
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Co s\u0142ycha\u0107 w okolicy?"
+      nextNodeId: rumors
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Wygl\u0105dasz na zmartwionego. Co\u015B si\u0119 sta\u0142o?"
+      nextNodeId: bear
+      requiresFlag: 
+      forbidsFlag: niedzwiedz_zlecenie
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Nied\u017Awied\u017A nie \u017Cyje."
+      nextNodeId: reward
+      requiresFlag: niedzwiedz_ubity
+      forbidsFlag: niedzwiedz_nagroda
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Wci\u0105\u017C poluj\u0119 na nied\u017Awiedzia."
+      nextNodeId: reminder
+      requiresFlag: niedzwiedz_zlecenie
+      forbidsFlag: niedzwiedz_ubity
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Nic, dzi\u0119ki. Bywaj."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: beer
+    speaker: Bartosz, karczmarz
+    text: "Prosz\u0119 bardzo, prosto z beczki! Na zdrowie. Kto pije, ten si\u0119
+      nie boi... przynajmniej do rana."
+    setsFlag: 
+    choices:
+    - text: Na zdrowie.
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: rumors
+    speaker: Bartosz, karczmarz
+    text: "Na targu za progiem znajdziecie Bogumi\u0142a kowala, alchemiczk\u0119
+      Wies\u0142aw\u0119 i Tobiasza, co handluje wszystkim. Na zachodnim trakcie
+      siedzi banda Gorna, a na p\xF3\u0142nocnej polanie wyj\u0105 wilki. Ale najgorszy
+      jest nied\u017Awied\u017A."
+    setsFlag: 
+    choices:
+    - text: "Opowiedz o nied\u017Awiedziu."
+      nextNodeId: bear
+      requiresFlag: 
+      forbidsFlag: niedzwiedz_zlecenie
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Wr\xF3\u0107my do rozmowy."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: bear
+    speaker: Bartosz, karczmarz
+    text: "Od miesi\u0105ca w lesie na p\xF3\u0142noc od targu grasuje nied\u017Awied\u017A.
+      Wielki jak w\xF3z z sianem. Rozszarpa\u0142 dwie krowy, a tydzie\u0144 temu
+      dopad\u0142 drwala Ja\u015Bka. Ludzie boj\u0105 si\u0119 chodzi\u0107 po drewno.
+      Ma legowisko w jaskini, \u015Bcie\u017Cka prowadzi tam prosto od targu. Zap\u0142ac\u0119
+      sto z\u0142otych temu, kto go ubije."
+    setsFlag: 
+    choices:
+    - text: "Zajm\u0119 si\u0119 tym nied\u017Awiedziem."
+      nextNodeId: accept
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: niedzwiedz
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Sto z\u0142otych za tak\u0105 besti\u0119? To ma\u0142o."
+      nextNodeId: haggle
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: Perswazja
+      difficulty: 14
+      failNodeId: haggle_fail
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: niedzwiedz
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Musz\u0119 to przemy\u015Ble\u0107."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: accept
+    speaker: Bartosz, karczmarz
+    text: "Niech was bogowie prowadz\u0105! Id\u017Acie \u015Bcie\u017Ck\u0105 od
+      targu na p\xF3\u0142noc, a\u017C do jaskini w ska\u0142ach. I nie dajcie mu
+      si\u0119 obj\u0105\u0107. Ten u\u015Bcisk \u0142amie \u017Cebra."
+    setsFlag: niedzwiedz_zlecenie
+    choices:
+    - text: "Wr\xF3c\u0119 z dobrymi wie\u015Bciami."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: haggle
+    speaker: Bartosz, karczmarz
+    text: "Ech... niech wam b\u0119dzie. Sto pi\u0119\u0107dziesi\u0105t i kolacja
+      na koszt karczmy. Ale bestia ma zgin\u0105\u0107!"
+    setsFlag: niedzwiedz_zlecenie
+    choices:
+    - text: Umowa stoi.
+      nextNodeId: bonus
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: bonus
+    speaker: Bartosz, karczmarz
+    text: "\u015Acie\u017Cka od targu na p\xF3\u0142noc prowadzi prosto do jaskini.
+      Powodzenia."
+    setsFlag: niedzwiedz_premia
+    choices:
+    - text: Do zobaczenia.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: haggle_fail
+    speaker: Bartosz, karczmarz
+    text: "Sto z\u0142otych to ca\u0142y m\xF3j utarg z dw\xF3ch tygodni. Wi\u0119cej
+      nie mam, cho\u0107by\u015Bcie mnie na ro\u017Cnie piekli."
+    setsFlag: niedzwiedz_zlecenie
+    choices:
+    - text: "Niech b\u0119dzie sto."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: niedzwiedz
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: reminder
+    speaker: Bartosz, karczmarz
+    text: "Jaskinia jest w lesie, \u015Bcie\u017Ck\u0105 od targu na p\xF3\u0142noc.
+      Uwa\u017Cajcie na siebie. Jasiek te\u017C my\u015Bla\u0142, \u017Ce da rad\u0119."
+    setsFlag: 
+    choices:
+    - text: "Ju\u017C id\u0119."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: reward
+    speaker: Bartosz, karczmarz
+    text: "Naprawd\u0119?! Nied\u017Awied\u017A nie \u017Cyje? Ha! Ludzie znowu p\xF3jd\u0105
+      do lasu bez strachu. Zas\u0142u\u017Cyli\u015Bcie na ka\u017Cdy grosz!"
+    setsFlag: 
+    choices:
+    - text: "Odbieram um\xF3wione sto pi\u0119\u0107dziesi\u0105t z\u0142otych."
+      nextNodeId: thanks
+      requiresFlag: niedzwiedz_premia
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 150
+      givesXp: 0
+      startsQuest: 
+      completesQuest: niedzwiedz
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Odbieram nagrod\u0119."
+      nextNodeId: thanks
+      requiresFlag: 
+      forbidsFlag: niedzwiedz_premia
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 100
+      givesXp: 0
+      startsQuest: 
+      completesQuest: niedzwiedz
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: thanks
+    speaker: Bartosz, karczmarz
+    text: "Prosz\u0119, wasze z\u0142oto. A piwo macie u mnie zawsze w dobrej cenie.
+      Gdyby kto\u015B pyta\u0142, to opowiem o was ka\u017Cdemu podr\xF3\u017Cnemu!"
+    setsFlag: niedzwiedz_nagroda
+    choices:
+    - text: "Dzi\u0119kujemy, Bartoszu."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 

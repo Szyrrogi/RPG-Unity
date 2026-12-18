@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e996c835c9c0db4b8566f0eb79cc561, type: 3}
+  m_Name: StraznikNocny
+  m_EditorClassIdentifier: 
+  startNodeId: start
+  nodes:
+  - id: start
+    speaker: "Dobies\u0142aw, stra\u017Cnik"
+    text: "Sta\u0107! A, podr\xF3\u017Cni. Nie wygl\u0105dacie na zb\xF3j\xF3w. W
+      tak\u0105 ulew\u0119 nie ma co stercze\u0107 na drodze. Karczma jest tu\u017C
+      za mn\u0105, drzwi od tej strony."
+    setsFlag: 
+    choices:
+    - text: Spokojna noc?
+      nextNodeId: quiet
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Dzi\u0119ki, idziemy."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: quiet
+    speaker: "Dobies\u0142aw, stra\u017Cnik"
+    text: "Spokojna, jak deszcz pada. Gorzej, jak przestaje. Wtedy z lasu s\u0142ycha\u0107
+      rzeczy, kt\xF3rych nie powinno by\u0107 s\u0142ycha\u0107. Id\u017Acie si\u0119
+      ogrza\u0107."
+    setsFlag: 
+    choices:
+    - text: Dobrze.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 

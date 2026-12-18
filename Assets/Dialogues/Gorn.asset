@@ -1,0 +1,184 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e996c835c9c0db4b8566f0eb79cc561, type: 3}
+  m_Name: Gorn
+  m_EditorClassIdentifier: 
+  startNodeId: start
+  nodes:
+  - id: start
+    speaker: Gorn, herszt bandy
+    text: "St\xF3j! To m\xF3j trakt. Kto t\u0119dy idzie, ten p\u0142aci myto. Dwadzie\u015Bcia
+      z\u0142otych albo zostawicie tu co\u015B wi\u0119cej ni\u017C sakiewk\u0119."
+    setsFlag: 
+    choices:
+    - text: "Masz, bierz i zejd\u017A z drogi."
+      nextNodeId: paid
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 20
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 1
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 20
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: bandyci
+      startsCombat: 
+      opensShop: 
+    - text: "Odejd\u017A, p\xF3ki masz jeszcze obie r\u0119ce."
+      nextNodeId: fled
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: Zastraszanie
+      difficulty: 12
+      failNodeId: angry
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 60
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: bandyci
+      startsCombat: 
+      opensShop: 
+    - text: Nie dostaniesz ani grosza.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: bandyci
+      opensShop: 
+    - text: "Musz\u0119 si\u0119 zastanowi\u0107."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: paid
+    speaker: Gorn, herszt bandy
+    text: "M\u0105dry wyb\xF3r. Ch\u0142opaki, przepu\u015Bci\u0107 ich!"
+    setsFlag: 
+    choices:
+    - text: "Odejd\u017A."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: fled
+    speaker: Gorn, herszt bandy
+    text: "Dobra, dobra... Nie ma co si\u0119 gor\u0105czkowa\u0107. Odchodzimy!"
+    setsFlag: 
+    choices:
+    - text: "M\u0105drze."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: angry
+    speaker: Gorn, herszt bandy
+    text: "Ha! Grozisz mi? Ch\u0142opaki, bra\u0107 ich!"
+    setsFlag: 
+    choices:
+    - text: Do broni!
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: bandyci
+      opensShop: 

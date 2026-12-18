@@ -1,0 +1,455 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e996c835c9c0db4b8566f0eb79cc561, type: 3}
+  m_Name: Elara
+  m_EditorClassIdentifier: 
+  startNodeId: start
+  nodes:
+  - id: start
+    speaker: Elara, zielarka
+    text: "Witaj, w\u0119drowcze. Rzadko kto zapuszcza si\u0119 tak g\u0142\u0119boko
+      w las. Czego szukasz?"
+    setsFlag: 
+    choices:
+    - text: "Co dzieje si\u0119 w lesie?"
+      nextNodeId: lore
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: Szukasz pomocy?
+      nextNodeId: quest
+      requiresFlag: 
+      forbidsFlag: zlecenie_przyjete
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Mam twoje kwiaty ksi\u0119\u017Cycowca."
+      nextNodeId: done
+      requiresFlag: zlecenie_przyjete
+      forbidsFlag: zlecenie_ukonczone
+      requiresItem: ksiezycowiec
+      requiresCount: 3
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 1
+      takesGold: 0
+      givesItem: amulet_ksiezyca
+      givesCount: 1
+      givesGold: 50
+      givesXp: 0
+      startsQuest: 
+      completesQuest: ksiezycowiec
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Wci\u0105\u017C szukam kwiat\xF3w."
+      nextNodeId: reminder
+      requiresFlag: zlecenie_przyjete
+      forbidsFlag: zlecenie_ukonczone
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Nic, \u017Cegnaj."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: lore
+    speaker: Elara, zielarka
+    text: "Od tygodni z p\xF3\u0142nocy dochodzi wycie. Wataha prowadzona przez ogromnego
+      basiora zaj\u0119\u0142a polan\u0119 za starym pos\u0105giem. A na zachodnim
+      trakcie banda Gorna \u0142upi podr\xF3\u017Cnych."
+    setsFlag: 
+    choices:
+    - text: "Zajm\u0119 si\u0119 wilkami."
+      nextNodeId: wolves
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: wilki
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: Opowiedz o Gornie.
+      nextNodeId: gorn
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: myto
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Wr\xF3\u0107my do rozmowy."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: wolves
+    speaker: Elara, zielarka
+    text: "Odwa\u017Cnie. Wilki rzuc\u0105 si\u0119 na ka\u017Cdego, kto podejdzie
+      za blisko. We\u017A mikstury i nie walcz sam."
+    setsFlag: 
+    choices:
+    - text: "Dzi\u0119ki za rad\u0119."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: gorn
+    speaker: Elara, zielarka
+    text: "Gorn to stary zabijaka. Chciwy, ale tch\xF3rzliwy. Mo\u017Ce da si\u0119
+      go przestraszy\u0107... albo kupi\u0107."
+    setsFlag: 
+    choices:
+    - text: "Zapami\u0119tam."
+      nextNodeId: start
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: quest
+    speaker: Elara, zielarka
+    text: "Potrzebuj\u0119 trzech kwiat\xF3w ksi\u0119\u017Cycowca do mikstury. Rosn\u0105
+      tylko na polanie, gdzie teraz siedz\u0105 wilki. Zap\u0142ac\u0119 uczciwie."
+    setsFlag: 
+    choices:
+    - text: "Przyjmuj\u0119 zlecenie."
+      nextNodeId: accept
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: ksiezycowiec
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: "Za takie ryzyko chc\u0119 zaliczk\u0119."
+      nextNodeId: advance
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: Perswazja
+      difficulty: 13
+      failNodeId: advance_fail
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 20
+      givesXp: 0
+      startsQuest: ksiezycowiec
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+    - text: Nie teraz.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: accept
+    speaker: Elara, zielarka
+    text: "Dzi\u0119kuj\u0119! Polana jest na p\xF3\u0142nocnym wschodzie, za starym
+      pos\u0105giem. Uwa\u017Caj na siebie."
+    setsFlag: zlecenie_przyjete
+    choices:
+    - text: Do zobaczenia.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: advance
+    speaker: Elara, zielarka
+    text: "No dobrze, masz racj\u0119. Oto dwadzie\u015Bcia z\u0142otych na start.
+      Reszt\u0119 dostaniesz za kwiaty."
+    setsFlag: zlecenie_przyjete
+    choices:
+    - text: Umowa stoi.
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: advance_fail
+    speaker: Elara, zielarka
+    text: "Zaliczka? Najpierw kwiaty, potem pieni\u0105dze. Takie s\u0105 zasady
+      w tym lesie."
+    setsFlag: zlecenie_przyjete
+    choices:
+    - text: "Niech b\u0119dzie."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: ksiezycowiec
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: reminder
+    speaker: Elara, zielarka
+    text: "Trzy kwiaty ksi\u0119\u017Cycowca. Polana na p\xF3\u0142nocnym wschodzie,
+      za starym pos\u0105giem."
+    setsFlag: 
+    choices:
+    - text: "Ju\u017C id\u0119."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
+  - id: done
+    speaker: Elara, zielarka
+    text: "S\u0105 pi\u0119kne! Dok\u0142adnie takie, jakich potrzebowa\u0142am.
+      Oto zap\u0142ata i m\xF3j amulet ksi\u0119\u017Cyca. Wyostrzy twoje zmys\u0142y."
+    setsFlag: zlecenie_ukonczone
+    choices:
+    - text: "Mi\u0142o by\u0142o pom\xF3c."
+      nextNodeId: 
+      requiresFlag: 
+      forbidsFlag: 
+      requiresItem: 
+      requiresCount: 1
+      requiresGold: 0
+      skill: 
+      difficulty: 15
+      failNodeId: 
+      takesItems: 0
+      takesGold: 0
+      givesItem: 
+      givesCount: 1
+      givesGold: 0
+      givesXp: 0
+      startsQuest: 
+      completesQuest: 
+      dismissGroup: 
+      startsCombat: 
+      opensShop: 
