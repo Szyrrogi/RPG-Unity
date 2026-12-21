@@ -26922,6 +26922,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   front: {fileID: 21300000, guid: b3526b46d188d2f44b8840c11e363d20, type: 3}
   back: {fileID: 21300000, guid: cde2595659ed4334e9b9058e98e222ef, type: 3}
+  walkFront:
+  - {fileID: 21300000, guid: 6423ac6e754ed78983c5a2d41f0722a7, type: 3}
+  - {fileID: 21300000, guid: ce335b21ca45cf8fbb6fbe09ca17299d, type: 3}
+  - {fileID: 21300000, guid: 573273956891704cfc921f6125d17579, type: 3}
+  - {fileID: 21300000, guid: 00b3cd27986df73b3db9469cdfc352ae, type: 3}
+  walkBack:
+  - {fileID: 21300000, guid: 687e354cf2504d4f5228ffcec4718416, type: 3}
+  - {fileID: 21300000, guid: 25a0de53dda8cc9ec19edf31a4003fea, type: 3}
+  - {fileID: 21300000, guid: 61ecea5245de75c31a87070b53e1bdd0, type: 3}
+  - {fileID: 21300000, guid: a44964fac84bb1fe75e176773f65d80b, type: 3}
+  walkFps: 8
   stepHeight: 0.05
   stepSpeed: 12
   stepTilt: 3.5
@@ -29133,6 +29144,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   front: {fileID: 21300000, guid: f22b7fe52f7d39243be3504cc8a8e197, type: 3}
   back: {fileID: 21300000, guid: a09ff87da880dba4f92facd6a31881dd, type: 3}
+  walkFront:
+  - {fileID: 21300000, guid: ebb1fad2e35927cedb948b0899f929f5, type: 3}
+  - {fileID: 21300000, guid: a004bb53a2fcb425bd62d39b63cb165e, type: 3}
+  - {fileID: 21300000, guid: 82b1d76375ecf56787e1724599d66935, type: 3}
+  - {fileID: 21300000, guid: 1cd176dbad1a489fcbd38a09b4584847, type: 3}
+  walkBack:
+  - {fileID: 21300000, guid: 934a6d18e8690d91a17a1641e440b12f, type: 3}
+  - {fileID: 21300000, guid: 1a8ff99db51ba4fece84566ce8a61d8a, type: 3}
+  - {fileID: 21300000, guid: 07b766876fac77627bca0a7c0b6c8837, type: 3}
+  - {fileID: 21300000, guid: ae1cd2c8211e487038c946de4ee0b4cd, type: 3}
+  walkFps: 8
   stepHeight: 0.05
   stepSpeed: 12
   stepTilt: 3.5
@@ -50051,6 +50073,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   front: {fileID: 21300000, guid: 029d99fb88f4baa49aa318e203106266, type: 3}
   back: {fileID: 21300000, guid: 082fd7f8833b6984a9636ed633406876, type: 3}
+  walkFront:
+  - {fileID: 21300000, guid: b02b38b14e1c606e971d5d0fef3c6c54, type: 3}
+  - {fileID: 21300000, guid: af01f2219a702f340253f7c7186431a0, type: 3}
+  - {fileID: 21300000, guid: 36269ff0a487bfb53752abc1484e8c18, type: 3}
+  - {fileID: 21300000, guid: eaa6b9ae26c14f9122b93756ac4f49dc, type: 3}
+  walkBack:
+  - {fileID: 21300000, guid: b87c11ab546596a191acf1824e73dac0, type: 3}
+  - {fileID: 21300000, guid: b4ac2f59ae4c56889dc5cf0d86617914, type: 3}
+  - {fileID: 21300000, guid: f87a874da35dbc77f366e67de6871900, type: 3}
+  - {fileID: 21300000, guid: 9d5692b29e816e5c23480da484698890, type: 3}
+  walkFps: 8
   stepHeight: 0.05
   stepSpeed: 12
   stepTilt: 3.5

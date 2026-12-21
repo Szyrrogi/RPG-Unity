@@ -160,8 +160,9 @@ namespace RPG.Prototype
 
         /// Ciało postaci: korzeń (pozycja = środek pola) i dziecko "Cialo" ze sprite'em przesuniętym o `bodyOffsetY`
         /// (dla sprite'ów z pivotem na środku: połowa wysokości klatki, żeby stopy stały na środku pola).
-        /// Malowana postać: rysunek przodu i tyłu, animacja w kodzie (PawnAnimator), miękki cień pod stopami.
-        public static GameObject CreatePaintedBody(string displayName, Sprite front, Sprite back, Sprite shadow, float shadowWidth, bool flipped = false)
+        /// Malowana postać: rysunek przodu i tyłu, opcjonalne klatki animacji chodu (PawnAnimator), miękki cień pod stopami.
+        public static GameObject CreatePaintedBody(string displayName, Sprite front, Sprite back, Sprite shadow, float shadowWidth,
+            bool flipped = false, Sprite[] walkFront = null, Sprite[] walkBack = null)
         {
             var root = new GameObject(displayName);
             root.AddComponent<DepthSort>();
@@ -174,8 +175,10 @@ namespace RPG.Prototype
             sr.sortingOrder = 1;
             sr.flipX = flipped;
             PawnAnimator anim = body.AddComponent<PawnAnimator>();
-            SetSprite(anim, "front", front);
-            SetSprite(anim, "back", back != null ? back : front);
+            SetField(anim, "front", front);
+            SetField(anim, "back", back != null ? back : front);
+            if (walkFront != null && walkFront.Length > 0) SetField(anim, "walkFront", walkFront);
+            if (walkBack != null && walkBack.Length > 0) SetField(anim, "walkBack", walkBack);
 
             if (shadow != null)
             {
@@ -191,10 +194,10 @@ namespace RPG.Prototype
         }
 
         /// Pola serializowane ustawiane w edytorze (bez zależności od UnityEditor w kodzie gry).
-        private static void SetSprite(PawnAnimator anim, string field, Sprite sprite)
+        private static void SetField(PawnAnimator anim, string field, object value)
         {
             System.Reflection.FieldInfo info = typeof(PawnAnimator).GetField(field, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-            info?.SetValue(anim, sprite);
+            info?.SetValue(anim, value);
         }
 
         public static GameObject CreateBody(string displayName, Color tint, Color clothing, RuntimeAnimatorController controller, float bodyOffsetY)

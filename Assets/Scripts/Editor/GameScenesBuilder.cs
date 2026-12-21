@@ -933,10 +933,12 @@ namespace RPG.EditorTools
             Sprite shadow = GeneratedArt.Ensure("cien_postaci", ProceduralSprites.SoftShadow, new Vector2(0.5f, 0.5f));
             for (int i = 0; i < names.Length; i++)
             {
-                // Malowane postacie w stylu komiksowej cutscenki (przód + tył), pivot w stopach
+                // Malowane postacie w stylu komiksowej cutscenki (izometryczne, przód + tył + klatki chodu), pivot w stopach
                 Sprite front = PaintedSprite($"{files[i]}_przod");
                 Sprite back = PaintedSprite($"{files[i]}_tyl");
-                GameObject go = Unit.CreatePaintedBody(names[i], front, back, shadow, shadows[i]);
+                Sprite[] walkFront = PaintedWalkSprites($"{files[i]}_chod_przod");
+                Sprite[] walkBack = PaintedWalkSprites($"{files[i]}_chod_tyl");
+                GameObject go = Unit.CreatePaintedBody(names[i], front, back, shadow, shadows[i], false, walkFront, walkBack);
                 go.transform.SetParent(root, false);
                 go.transform.position = grid.GetCellCenterWorld(ToV3(cells[Mathf.Min(i, cells.Length - 1)]));
                 PrototypeUiBuilder.Int(go.AddComponent<PartyMember>(), "order", i);
@@ -972,6 +974,21 @@ namespace RPG.EditorTools
             Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             float pivotY = tex != null ? 7f / tex.height : 0.03f;
             return GeneratedArt.ImportedCharacter(path, 144f, new Vector2(0.5f, pivotY));
+        }
+
+        /// Klatki animacji chodu (np. bohater_chod_przod_0..3) — ładuje tyle kolejnych klatek, ile istnieje.
+        private static Sprite[] PaintedWalkSprites(string prefix)
+        {
+            var list = new List<Sprite>();
+            for (int i = 0; i < 16; i++)
+            {
+                string file = $"{prefix}_{i}";
+                string path = $"Assets/Generated/Postacie/{file}.png";
+                if (!System.IO.File.Exists(path)) break;
+                Sprite s = PaintedSprite(file);
+                if (s != null) list.Add(s);
+            }
+            return list.Count > 0 ? list.ToArray() : null;
         }
 
         private static void Spawn(string id, Vector2Int[] cells)

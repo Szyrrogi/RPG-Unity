@@ -5,12 +5,17 @@ namespace RPG.Prototype
 {
     /// Animacja postaci. Dwa tryby:
     /// - z Animatorem (elf z paczki): kierunek i chód przez parametry x, y, Walk; wyzwalacze Slash, Damage, Dead;
-    /// - malowana postać (bohaterowie w stylu komiksu): dwa rysunki (przód i tył), a ruch robi kod:
-    ///   kołysanie przy chodzie, oddech, odwrócenie w stronę ruchu, wychylenie przy ciosie, odrzut po trafieniu, upadek.
+    /// - malowana postać (bohaterowie w stylu komiksu): rysunki postoju (przód i tył) oraz opcjonalne klatki chodu
+    ///   (walkFront/walkBack); gdy brak klatek chodu, ruch zastępuje kołysanie w kodzie. Dodatkowo: oddech,
+    ///   odwrócenie w stronę ruchu, wychylenie przy ciosie, odrzut po trafieniu, upadek.
     public class PawnAnimator : MonoBehaviour
     {
         [SerializeField] private Sprite front;
         [SerializeField] private Sprite back;
+        [SerializeField] private Sprite[] walkFront;
+        [SerializeField] private Sprite[] walkBack;
+        /// Tempo odtwarzania klatek chodu (klatki/s).
+        [SerializeField] private float walkFps = 8f;
         /// Wysokość kroku (jednostki świata) i tempo kroków (rad/s).
         [SerializeField] private float stepHeight = 0.05f;
         [SerializeField] private float stepSpeed = 12f;
@@ -24,6 +29,7 @@ namespace RPG.Prototype
         private bool _flip;
         private float _walk;       // 0..1, płynne przejście chód/postój
         private float _stepPhase;
+        private float _walkFrameTime;
         private float _breathPhase;
         private float _lean;       // dodatkowe wychylenie (cios, trafienie), stopnie
         private float _fall;       // 0..1 upadek
@@ -67,8 +73,6 @@ namespace RPG.Prototype
                 if (Mathf.Abs(delta.y) > 1e-4f) _facingBack = delta.y > 0f;
                 if (Mathf.Abs(delta.x) > 1e-4f) _flip = delta.x < 0f;
             }
-            _sprite.sprite = _facingBack ? back : front;
-            _sprite.flipX = _flip;
 
             float dt = Time.deltaTime;
             _walk = Mathf.MoveTowards(_walk, moving ? 1f : 0f, dt * 6f);
@@ -76,8 +80,25 @@ namespace RPG.Prototype
             else _stepPhase = 0f;
             _breathPhase += dt * 2.2f;
 
-            float bob = Mathf.Abs(Mathf.Sin(_stepPhase)) * stepHeight * _walk;
-            float tilt = Mathf.Sin(_stepPhase) * stepTilt * _walk;
+            Sprite idleSprite = _facingBack ? back : front;
+            Sprite[] walkFrames = _facingBack ? walkBack : walkFront;
+            bool hasWalkFrames = walkFrames != null && walkFrames.Length > 0;
+            if (_walk > 0.05f && hasWalkFrames)
+            {
+                _walkFrameTime += dt * Mathf.Max(1f, walkFps);
+                int idx = Mathf.FloorToInt(_walkFrameTime) % walkFrames.Length;
+                _sprite.sprite = walkFrames[idx] != null ? walkFrames[idx] : idleSprite;
+            }
+            else
+            {
+                _walkFrameTime = 0f;
+                _sprite.sprite = idleSprite;
+            }
+            _sprite.flipX = _flip;
+
+            float bobScale = hasWalkFrames ? 0.25f : 1f;
+            float bob = Mathf.Abs(Mathf.Sin(_stepPhase)) * stepHeight * bobScale * _walk;
+            float tilt = hasWalkFrames ? 0f : Mathf.Sin(_stepPhase) * stepTilt * _walk;
             float breath = Mathf.Sin(_breathPhase) * 0.012f * (1f - _walk) * (1f - _fall);
 
             float lean = _lean * (_flip ? -1f : 1f);
